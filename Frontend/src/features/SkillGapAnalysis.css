@@ -1,0 +1,75 @@
+
+
+.skill-analysis {
+    width: 100%;
+    max-width: 100%;
+    color: #e5e7eb;
+    box-sizing: border-box;
+}
+
+.skill-analysis h2 {
+    margin: 0 0 12px;
+    font-size: 24px;
+    color: #f9fafb;
+}
+
+.skill-analysis-summary {
+    color: #cbd5e1;
+    line-height: 1.7;
+    margin-bottom: 24px;
+}
+
+.skill-analysis-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.skill-analysis-card {
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid #2d3748;
+    border-radius: 12px;
+    background: #171c24;
+}
+
+.skill-analysis-card h3 {
+    margin: 0 0 8px;
+    font-size: 18px;
+}
+
+.skill-analysis-card > p {
+    color: #9ca3af;
+    line-height: 1.5;
+}
+
+.skill-analysis-item {
+    margin-top: 14px;
+    padding: 14px;
+    border: 1px solid #303846;
+    border-radius: 8px;
+    background: #11161d;
+    overflow-wrap: anywhere;
+}
+
+.skill-analysis-item h4 {
+    margin: 0 0 10px;
+    color: #f3f4f6;
+    font-size: 15px;
+}
+
+.skill-analysis-item p {
+    color: #cbd5e1;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.skill-analysis-item strong {
+    color: #f9fafb;
+}
+
+@media (min-width: 1100px) {
+    .skill-analysis-grid {
+        grid-template-columns: 1fr;
+    }
+}

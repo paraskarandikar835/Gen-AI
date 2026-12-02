@@ -1,5 +1,5 @@
-const mongoose = require("mongoose");
 
+const mongoose = require("mongoose");
 
 /* Technical Question */
 
@@ -9,12 +9,10 @@ const technicalQuestionSchema = new mongoose.Schema(
             type: String,
             required: true
         },
-
         intention: {
             type: String,
             required: true
         },
-
         answer: {
             type: String,
             required: true
@@ -24,7 +22,6 @@ const technicalQuestionSchema = new mongoose.Schema(
         _id: false
     }
 );
-
 
 /* Behavioral Question */
 
@@ -34,12 +31,10 @@ const behavioralQuestionSchema = new mongoose.Schema(
             type: String,
             required: true
         },
-
         intention: {
             type: String,
             required: true
         },
-
         answer: {
             type: String,
             required: true
@@ -50,8 +45,7 @@ const behavioralQuestionSchema = new mongoose.Schema(
     }
 );
 
-
-/* Skill Gap */
+/* Existing Skill Gap */
 
 const skillGapSchema = new mongoose.Schema(
     {
@@ -59,16 +53,9 @@ const skillGapSchema = new mongoose.Schema(
             type: String,
             required: true
         },
-
         severity: {
             type: String,
-
-            enum: [
-                "low",
-                "medium",
-                "high"
-            ],
-
+            enum: ["low", "medium", "high"],
             required: true
         }
     },
@@ -77,6 +64,57 @@ const skillGapSchema = new mongoose.Schema(
     }
 );
 
+/* Explainable Skill Analysis Item */
+
+const skillEvidenceSchema = new mongoose.Schema(
+    {
+        skill: {
+            type: String,
+            required: true
+        },
+        evidence: {
+            type: String,
+            required: true
+        },
+        recommendation: {
+            type: String,
+            default: ""
+        },
+        reason: {
+            type: String,
+            default: ""
+        }
+    },
+    {
+        _id: false
+    }
+);
+
+/* Explainable Skill Analysis */
+
+const skillAnalysisSchema = new mongoose.Schema(
+    {
+        matchedSkills: {
+            type: [skillEvidenceSchema],
+            default: []
+        },
+        partialSkills: {
+            type: [skillEvidenceSchema],
+            default: []
+        },
+        missingSkills: {
+            type: [skillEvidenceSchema],
+            default: []
+        },
+        summary: {
+            type: String,
+            default: ""
+        }
+    },
+    {
+        _id: false
+    }
+);
 
 /* Preparation Plan */
 
@@ -87,12 +125,10 @@ const preparationPlanSchema = new mongoose.Schema(
             required: true,
             min: 1
         },
-
         focus: {
             type: String,
             required: true
         },
-
         tasks: {
             type: [String],
             required: true
@@ -103,12 +139,10 @@ const preparationPlanSchema = new mongoose.Schema(
     }
 );
 
-
 /* Main Interview Report */
 
 const interviewReportSchema = new mongoose.Schema(
     {
-
         // User who created this report
         user: {
             type: mongoose.Schema.Types.ObjectId,
@@ -116,13 +150,11 @@ const interviewReportSchema = new mongoose.Schema(
             required: true
         },
 
-
         // Target job title
         title: {
             type: String,
             required: true
         },
-
 
         // Job description entered by user
         jobDescription: {
@@ -130,20 +162,17 @@ const interviewReportSchema = new mongoose.Schema(
             required: true
         },
 
-
         // Resume text extracted from PDF
         resume: {
             type: String,
             required: true
         },
 
-
-        // User's self description
+        // User's self-description
         selfDescription: {
             type: String,
             required: true
         },
-
 
         // Match percentage
         matchScore: {
@@ -153,14 +182,12 @@ const interviewReportSchema = new mongoose.Schema(
             max: 100
         },
 
-
         // Technical interview questions
         technicalQuestions: {
             type: [technicalQuestionSchema],
             required: true,
             default: []
         },
-
 
         // Behavioral interview questions
         behavioralQuestions: {
@@ -169,14 +196,18 @@ const interviewReportSchema = new mongoose.Schema(
             default: []
         },
 
-
-        // Missing skills
+        // Simple skill-gap list
         skillGaps: {
             type: [skillGapSchema],
             required: true,
             default: []
         },
 
+        // Explainable skill-gap analysis
+        skillAnalysis: {
+            type: skillAnalysisSchema,
+            default: () => ({})
+        },
 
         // Day-wise preparation plan
         preparationPlan: {
@@ -184,13 +215,11 @@ const interviewReportSchema = new mongoose.Schema(
             required: true,
             default: []
         }
-
     },
     {
         timestamps: true
     }
 );
-
 
 /* Create Model */
 
@@ -198,6 +227,5 @@ const interviewReportModel = mongoose.model(
     "InterviewReport",
     interviewReportSchema
 );
-
 
 module.exports = interviewReportModel;

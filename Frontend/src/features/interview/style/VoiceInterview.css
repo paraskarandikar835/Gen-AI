@@ -1,0 +1,152 @@
+
+.voice-interview {
+  max-width: 1000px;
+  margin: 35px auto;
+  padding: 25px;
+  color: #f1f5f9;
+}
+
+.voice-header {
+  margin-bottom: 30px;
+}
+
+.voice-header h1 {
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.voice-header p {
+  color: #94a3b8;
+}
+
+.voice-setup,
+.voice-question,
+.voice-answer,
+.voice-feedback,
+.voice-report {
+  background: #171d27;
+  border: 1px solid #303b4d;
+  border-radius: 14px;
+  padding: 25px;
+  margin-bottom: 22px;
+}
+
+.voice-setup label {
+  display: block;
+  margin: 18px 0 8px;
+  color: #cbd5e1;
+}
+
+.voice-setup input,
+.voice-setup select,
+.voice-answer textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  border-radius: 8px;
+  border: 1px solid #39465a;
+  background: #10151e;
+  color: white;
+  font: inherit;
+  margin-bottom: 12px;
+}
+
+.voice-answer textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.voice-interview button {
+  border: none;
+  border-radius: 8px;
+  padding: 12px 18px;
+  background: #625cf0;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  margin: 8px 8px 8px 0;
+}
+
+.voice-interview button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.voice-progress {
+  color: #a5b4fc;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.voice-question p {
+  font-size: 19px;
+  line-height: 1.7;
+}
+
+.voice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.voice-interview .stop-recording {
+  background: #dc2626;
+}
+
+.voice-feedback h2,
+.voice-report > h1 {
+  color: #34d399;
+}
+
+.voice-feedback li,
+.voice-report li {
+  margin-bottom: 9px;
+  color: #cbd5e1;
+}
+
+.voice-feedback p,
+.voice-report p {
+  line-height: 1.7;
+  color: #cbd5e1;
+}
+
+.voice-interim {
+  color: #a5b4fc;
+  font-size: 14px;
+}
+
+.voice-error {
+  background: #451a1a;
+  border: 1px solid #b91c1c;
+  padding: 14px;
+  border-radius: 8px;
+  color: #fecaca;
+  margin-top: 18px;
+}
+
+@media (max-width: 600px) {
+  .voice-interview {
+    padding: 14px;
+  }
+
+  .voice-header h1 {
+    font-size: 24px;
+  }
+
+  .voice-setup,
+  .voice-question,
+  .voice-answer,
+  .voice-feedback,
+  .voice-report {
+    padding: 16px;
+  }
+
+  .voice-actions {
+    flex-direction: column;
+  }
+
+  .voice-actions button {
+    width: 100%;
+  }
+}

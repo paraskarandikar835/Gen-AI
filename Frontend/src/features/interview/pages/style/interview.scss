@@ -478,3 +478,94 @@ $severity-low: #3fb950;
         border-color: rgba($severity-low, 0.25);
     }
 }
+
+
+/* Main Skill Gap Analysis section */
+.skill-analysis-page {
+    width: 100%;
+    min-width: 0;
+    padding: 24px;
+    box-sizing: border-box;
+
+    .content-header {
+        margin-bottom: 24px;
+
+        h2 {
+            margin: 0 0 10px;
+            font-size: 26px;
+            font-weight: 700;
+            color: #f3f4f6;
+        }
+
+        p {
+            margin: 0;
+            color: #9ca3af;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+    }
+}
+
+/* Ensure the middle panel can display its content */
+.interview-content {
+    flex: 1;
+    min-width: 0;
+    overflow-y: auto;
+}
+
+/* Responsive layout */
+@media (max-width: 768px) {
+    .skill-analysis-page {
+        padding: 16px;
+    }
+}
+
+
+.mock-interview-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 24px;
+  padding: 20px;
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  border-radius: 14px;
+  background: rgba(139, 92, 246, 0.08);
+
+  h3 {
+    margin: 0 0 8px;
+    color: #f4f2ff;
+    font-size: 17px;
+  }
+
+  p {
+    margin: 0;
+    color: #a7adc0;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  button {
+    flex-shrink: 0;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 9px;
+    background: #6d5dfc;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: #8073ff;
+  }
+
+  @media (max-width: 600px) {
+    align-items: stretch;
+    flex-direction: column;
+
+    button {
+      width: 100%;
+    }
+  }
+}
