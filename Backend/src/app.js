@@ -14,6 +14,7 @@ app.use(
             "http://localhost:5173", // Vite React
             "http://localhost:3000", // Create React App
             "https://gen-ai-1-urqw.onrender.com", // Deployed frontend
+            "https://resume-analyzer-frontend-bo1y.onrender.com",
         ],
         credentials: true,
     })
