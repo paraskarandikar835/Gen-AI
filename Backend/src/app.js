@@ -15,6 +15,7 @@ app.use(
             "http://localhost:3000", // Create React App
             "https://gen-ai-1-urqw.onrender.com", // Deployed frontend
             "https://resume-analyzer-frontend-bo1y.onrender.com",
+            "https://gen-ai-ffut.vercel.app",
         ],
         credentials: true,
     })
