@@ -1,3 +1,5 @@
+import { useContext } from "react";
+import { AuthContext } from "../../auth/auth.context";
 import React, { useState, useRef } from "react";
 import "./style/home.scss";
 import { useInterview } from "../hooks/useInterview";
@@ -11,8 +13,10 @@ const Home = () => {
 
   const resumeInputRef = useRef(null);
   const navigate = useNavigate();
+  const { user } = useContext(AuthContext);
 
   const handleGenerateReport = async () => {
+     if (!user) return navigate("/login");
     const resumeFile = resumeInputRef.current?.files?.[0];
 
     // Validation
