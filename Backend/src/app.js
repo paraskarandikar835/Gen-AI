@@ -21,6 +21,8 @@ app.use(
     })
 );
 
+app.get("/health", (req, res) => res.send("ok"));
+
 // Import routes
 const authRouter = require("./routes/auth.routes");
 const interviewRouter = require("./routes/interview.routes");
@@ -33,7 +35,7 @@ app.use("/api/interview", interviewRouter);
 app.use("/api/resume-assistant", resumeAssistantRouter);
 app.use("/api/voice-interview", voiceInterviewRouter);
 
-// Health check
+//  check
 app.get("/", (req, res) => {
     res.json({
         message: "Server is working",
